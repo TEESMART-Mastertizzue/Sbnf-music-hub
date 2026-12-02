@@ -1259,7 +1259,7 @@ document.body.classList.add("public-profile");
   const page = document.getElementById("publicArtistPage");
   const { data: profile, error } = await sbnfSupabase
     .from("artist_profiles")
-    .select("display_name, stage_name, bio, country, genre, avatar_path")
+    .select("id, display_name, stage_name, bio, country, genre, avatar_path")
     .eq("public_slug", slug)
     .eq("is_public", true)
     .maybeSingle();
@@ -1296,6 +1296,80 @@ if (profile.avatar_path) {
 
   document.getElementById("publicArtistBio").textContent =
     profile.bio || "Artist biography coming soon.";
+
+await loadPublicArtistMusic(profile.id);
+}
+
+// LOAD PUBLIC ARTIST MUSIC CATALOGUE
+async function loadPublicArtistMusic(artistId) {
+  const container = document.getElementById("publicArtistMusic");
+
+  container.textContent = "Loading artist music...";
+
+  const { data: tracks, error } = await sbnfSupabase
+    .from("public_music_catalogue")
+    .select("id, track_title, genre, artwork_path, audio_path, release_date")
+    .eq("artist_id", artistId)
+    .eq("is_published", true)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    container.textContent = "Could not load music catalogue.";
+    return;
+  }
+
+  if (!tracks || tracks.length === 0) {
+    container.textContent = "No published music yet.";
+    return;
+  }
+
+  container.innerHTML = "";
+
+  tracks.forEach(track => {
+    const card = document.createElement("div");
+    card.style.cssText =
+      "background:#1a1a1a;padding:15px;margin:15px 0;border:1px solid #d6ad55;border-radius:10px;";
+
+    const title = document.createElement("h3");
+    title.textContent = track.track_title;
+    title.style.color = "#e2bd6c";
+    card.appendChild(title);
+
+    if (track.genre) {
+      const genre = document.createElement("p");
+      genre.textContent = track.genre;
+      genre.style.color = "#ccc";
+      card.appendChild(genre);
+    }
+
+    if (track.artwork_path) {
+      const { data: artwork } = sbnfSupabase.storage
+        .from("public-music")
+        .getPublicUrl(track.artwork_path);
+
+      const img = document.createElement("img");
+      img.src = artwork.publicUrl;
+      img.alt = track.track_title + " artwork";
+      img.style.cssText =
+        "width:100%;max-width:250px;border-radius:8px;margin-top:10px;";
+      card.appendChild(img);
+    }
+
+    if (track.audio_path) {
+      const { data: audio } = sbnfSupabase.storage
+        .from("public-music")
+        .getPublicUrl(track.audio_path);
+
+      const player = document.createElement("audio");
+      player.controls = true;
+      player.preload = "none";
+      player.src = audio.publicUrl;
+      player.style.cssText = "width:100%;margin-top:15px;";
+      card.appendChild(player);
+    }
+
+    container.appendChild(card);
+  });
 }
 
 loadPublicArtistProfile();
