@@ -467,6 +467,7 @@ EDIT MY ARTIST PROFILE</h3>
 </section>
 <!-- END SBNF ARTIST DASHBOARD -->
 
+
 <!-- SBNF ADMIN DASHBOARD -->
 <section id="adminDashboard"
   style="display:none;padding:30px 20px;">
@@ -501,6 +502,77 @@ EDIT MY ARTIST PROFILE</h3>
     </div>
 
   </div>
+
+<!-- MUSIC PUBLISHING -->
+<div style="background:#171717;border:1px solid #d6ad55;border-radius:12px;padding:20px;margin-top:25px;">
+
+<h3 style="color:#e2bd6c;">MUSIC PUBLISHING</h3>
+
+<p style="color:#ccc;">
+Publish approved music to an artist's public catalogue.
+</p>
+
+<label style="color:#e2bd6c;">Artist</label>
+
+<select id="catalogueArtist"
+style="width:100%;padding:12px;margin:8px 0 15px;">
+
+<option value="">Select artist</option>
+
+</select>
+
+<label style="color:#e2bd6c;">Track Title</label>
+
+<input id="catalogueTrackTitle"
+type="text"
+placeholder="Enter track title"
+style="width:100%;padding:12px;margin:8px 0 15px;">
+
+<label style="color:#e2bd6c;">Genre</label>
+
+<input id="catalogueGenre"
+type="text"
+placeholder="Enter music genre"
+style="width:100%;padding:12px;margin:8px 0 15px;">
+
+
+<label style="color:#e2bd6c;">Audio File</label>
+
+<input id="catalogueAudio"
+type="file"
+accept="audio/*"
+style="width:100%;margin:10px 0 15px;">
+
+
+<label style="color:#e2bd6c;">Cover Artwork</label>
+
+<input id="catalogueArtwork"
+type="file"
+accept="image/*"
+style="width:100%;margin:10px 0 15px;">
+
+
+<label style="color:#e2bd6c;">Release Date</label>
+
+<input id="catalogueReleaseDate"
+type="date"
+style="width:100%;padding:12px;margin:8px 0 15px;">
+
+
+<button id="publishCatalogueBtn"
+type="button"
+style="width:100%;padding:14px;background:#d6ad55;color:#111;border:none;border-radius:8px;font-weight:bold;">
+
+PUBLISH MUSIC
+
+</button>
+
+<p id="cataloguePublishMessage"
+style="color:#e2bd6c;margin-top:15px;"></p>
+
+</div>
+<!-- END SBNF MUSIC PUBLISHING -->
+
 </section>
 <!-- END SBNF ADMIN DASHBOARD -->
 
