@@ -1169,7 +1169,7 @@ async function loadArtistProfile() {
   const userId = userData.user.id;
 
   const { data: profile, error } = await sbnfSupabase
-    .from("public-artist-images")
+.from("artist_profiles")
 
         .select("display_name, bio, country, genre, avatar_path, public_slug, is_public")
 
