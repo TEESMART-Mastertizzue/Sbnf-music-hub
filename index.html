@@ -1159,6 +1159,39 @@ card.appendChild(reviewNote);
   }
 }
 
+// LOAD REGISTERED ARTISTS FOR PUBLISHING
+async function loadCatalogueArtists() {
+  const dropdown =
+    document.getElementById("catalogueArtist");
+
+  const { data: artists, error } =
+    await sbnfSupabase
+      .from("artist_profiles")
+      .select("id, stage_name, display_name")
+      .order("stage_name");
+
+  if (error) {
+    document.getElementById(
+      "cataloguePublishMessage"
+    ).textContent = "Could not load artists.";
+    return;
+  }
+
+  dropdown.innerHTML =
+    '<option value="">Select artist</option>';
+
+  artists.forEach(artist => {
+    const option =
+      document.createElement("option");
+
+    option.value = artist.id;
+    option.textContent =
+      artist.stage_name || artist.display_name;
+
+    dropdown.appendChild(option);
+  });
+}
+
 
 // LOAD ARTIST PROFILE
 async function loadArtistProfile() {
