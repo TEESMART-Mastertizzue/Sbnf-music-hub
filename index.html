@@ -1173,7 +1173,7 @@ async function loadCatalogueArtists() {
   if (error) {
     document.getElementById(
       "cataloguePublishMessage"
-    ).textContent = "Could not load artists.";
+    ).textContent = error.message;
     return;
   }
 
